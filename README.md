@@ -91,8 +91,8 @@ Input tabular dataset
 
 ### Analysis Modes
 
-| `ANALYSIS_MODE` | Intended behavior | Excel filename |
-| --- | --- | --- |
+| `ANALYSIS_MODE` | Intended behavior | 
+| --- | --- |
 | `"Supervised"` | Uses rows with observed outcome labels; removes missing-outcome rows before modeling | `<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
 | `"Semi-Supervised"` | Retains missing-outcome rows for fold-local pseudo-labeling; requires both labeled and unlabeled records | `<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
 | `"Both"` | Starts a separate supervised run and a separate semi-supervised run | `supervised_<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` and `semi-supervised_<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
