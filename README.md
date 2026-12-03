@@ -382,18 +382,17 @@ The output is **Excel workbook per processed input/mode run**, conditional on ex
 MLTrajectories calculates and reports **10 classification performance metrics** to evaluate model performance during cross-validation and external testing. The `Classification_Results` worksheet contains two metric groups: `CV_Results` and `CV_External_Test`.
 
 | Metric | Formula |
-| --- | --- |
-| **Accuracy** | \(\displaystyle \frac{TP+TN}{TP+TN+FP+FN}\) |
-| **Precision (Positive Predictive Value)** | \(\displaystyle \frac{TP}{TP+FP}\) |
-| **Sensitivity (Recall / True Positive Rate)** | \(\displaystyle \frac{TP}{TP+FN}\) |
-| **Specificity (True Negative Rate)** | \(\displaystyle \frac{TN}{TN+FP}\) |
-| **F1-Score** | \(\displaystyle \frac{2\times Precision\times Sensitivity}{Precision+Sensitivity}=\frac{2TP}{2TP+FP+FN}\) |
-| **Area Under the ROC Curve (AUC)** | \(\displaystyle \int_0^1 TPR(FPR)\,d(FPR)\) |
-| **Negative Predictive Value (NPV)** | \(\displaystyle \frac{TN}{TN+FN}\) |
-| **False Positive Rate (FPR)** | \(\displaystyle \frac{FP}{FP+TN}\) |
-| **False Negative Rate (FNR)** | \(\displaystyle \frac{FN}{FN+TP}\) |
-| **False Discovery Rate (FDR)** | \(\displaystyle \frac{FP}{FP+TP}\) |
-
+| --- | :---: |
+| **Accuracy** | $\displaystyle \frac{TP+TN}{TP+TN+FP+FN}$ |
+| **Precision (Positive Predictive Value)** | $\displaystyle \frac{TP}{TP+FP}$ |
+| **Sensitivity (Recall / True Positive Rate)** | $\displaystyle \frac{TP}{TP+FN}$ |
+| **Specificity (True Negative Rate)** | $\displaystyle \frac{TN}{TN+FP}$ |
+| **F1-Score** | $\displaystyle \frac{2\times\mathrm{Precision}\times\mathrm{Sensitivity}}{\mathrm{Precision}+\mathrm{Sensitivity}}=\frac{2TP}{2TP+FP+FN}$ |
+| **Area Under the ROC Curve (AUC)** | $\displaystyle \int_{0}^{1}TPR(FPR)\,\mathrm{d}(FPR)$ |
+| **Negative Predictive Value (NPV)** | $\displaystyle \frac{TN}{TN+FN}$ |
+| **False Positive Rate (FPR)** | $\displaystyle \frac{FP}{FP+TN}$ |
+| **False Negative Rate (FNR)** | $\displaystyle \frac{FN}{FN+TP}$ |
+| **False Discovery Rate (FDR)** | $\displaystyle \frac{FP}{FP+TP}$ |
 **Definitions:**
 
 - **TP (True Positive):** Positive observations correctly classified as positive.
