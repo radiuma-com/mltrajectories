@@ -310,21 +310,21 @@ Classifier = "all"       # Request every registered classifier
 
 ## 📊 Parameter Compatibility
 
-| If you choose… | Check this first | Related cells |
+| If you choose… | Check this first |
 | --- | --- | --- |
-| `scenario = 1` | No selection/extraction methods are needed |  |
-| `scenario = 2` | Nonempty feature selection setting |  |
-| `scenario = 3` | Nonempty, attribute extraction setting |  |
-| `scenario = 4` or `5` | Both feature selection and attribute extraction methods; order depends on scenario |  |
-| `ANALYSIS_MODE = "Supervised"` | Labeled outcomes and sufficient class sizes |  |
-| `ANALYSIS_MODE = "Semi-Supervised"` | Some labeled and some unlabeled training rows; held-out test labels must be known |  |
-| `ANALYSIS_MODE = "Both"` | Script subprocess support (`__file__`) |  |
-| `external_dataset_address != "NO"` | External file must exist; feature columns should align with training features; unseen classes are rejected |  |
-| `test_portion = 0` | No held-out test; downstream **Cell 27** expects external AUC when choosing a best external model, which may fail |  |
-| `N_FOLDS = 5` | Sufficient labeled observations in every class; code may skip CV if invalid |  |
-| `NOF = 5` | Compatible with available features/components and each method |  |
-| Chi-square selection | Inputs must meet relevant chi-square requirements; some code uses a fallback |  |
-| `SCALING_METHOD = None` | No scaling step; make sure models/methods support feature scales |  |
+| `scenario = 1` | No selection/extraction methods are needed |
+| `scenario = 2` | Nonempty feature selection setting |
+| `scenario = 3` | Nonempty, attribute extraction setting |
+| `scenario = 4` or `5` | Both feature selection and attribute extraction methods; order depends on scenario |
+| `ANALYSIS_MODE = "Supervised"` | Labeled outcomes and sufficient class sizes |
+| `ANALYSIS_MODE = "Semi-Supervised"` | Some labeled and some unlabeled training rows; held-out test labels must be known |
+| `ANALYSIS_MODE = "Both"` | It conduct "Supervised" and "Semi-Supervised" analysis modes simultaneously |
+| `external_dataset_address != "NO"` | External file must exist; feature columns should align with training features; unseen classes are rejected | 
+| `test_portion = 0` | No held-out test; downstream **Cell 27** expects external AUC when choosing a best external model, which may fail |  
+| `N_FOLDS = 5` | Sufficient labeled observations in every class; code may skip CV if invalid |  
+| `NOF = 5` | Compatible with available features/components and each method |  
+| Chi-square selection | Inputs must meet relevant chi-square requirements; some code uses a fallback |  
+| `SCALING_METHOD = None` | No scaling step; make sure models/methods support feature scales |  
 
 ## 📚 Code and Function Reference
 
