@@ -4,3 +4,6 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.txt text eol=lf
+# GitHub language statistics
+*.ipynb linguist-detectable=true
+*.py linguist-detectable=false
