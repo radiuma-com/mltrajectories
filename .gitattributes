@@ -7,5 +7,5 @@
 *.txt text eol=lf
 
 # GitHub Linguist language statistics
-*.ipynb linguist-language=Jupyter\ Notebook linguist-detectable=true
+*.ipynb linguist-detectable=true
 *.py linguist-detectable=false linguist-vendored=true
