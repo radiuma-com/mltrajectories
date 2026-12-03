@@ -99,8 +99,8 @@ Input tabular dataset
 
 ## 📂 Data Structure Requirements
 
-| Requirement | Actual behavior | Where defined |
-| --- | --- | --- |
+| Requirement | Actual behavior |
+| --- | --- |
 | Supported data files | `.xlsx`, `.xls`, `.csv` |  
 | Batch input | `train_data_address` is treated as a **directory**; supported files are enumerated |  
 | Patient ID column | **First column** becomes `PatientID` by default | 
