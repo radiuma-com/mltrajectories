@@ -856,7 +856,8 @@ Expected results: Cross-validation metrics and independent external testing metr
 - **Technical Support:** Contact the development team using the details in the **Contact** or **Maintenance** section. 
 
 ## 🕒 Version History
-
+text
+'''
 v0.0.0
 
 - Supervised and semi-supervised machine-learning classification
@@ -867,7 +868,7 @@ v0.0.0
 - Stratified cross-validation and hyperparameter optimization
 - Internal and external test dataset evaluation
 - Excel reporting of classification metrics, predictions, and SHAP feature contributions
-
+'''
 ## 📬 Contact
 
 MLTrajectories is available **free of charge**.
