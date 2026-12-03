@@ -101,12 +101,12 @@ Input tabular dataset
 
 | Requirement | Actual behavior | Where defined |
 | --- | --- | --- |
-| Supported data files | `.xlsx`, `.xls`, `.csv` |  |
-| Batch input | `train_data_address` is treated as a **directory**; supported files are enumerated |  |
-| Patient ID column | **First column** becomes `PatientID` by default | Cell **8**, `standardize_dataset_columns` |
-| Outcome column | **Last column** becomes `Outcome` by default | Cell **8**, `standardize_dataset_columns` |
-| Excel worksheet | `None` reads the first sheet; a named sheet can be configured |  |
-| Test data | External file or internal labeled split, depending on settings |  |
+| Supported data files | `.xlsx`, `.xls`, `.csv` |  
+| Batch input | `train_data_address` is treated as a **directory**; supported files are enumerated |  
+| Patient ID column | **First column** becomes `PatientID` by default | 
+| Outcome column | **Last column** becomes `Outcome` by default |
+| Excel worksheet | `None` reads the first sheet; a named sheet can be configured |
+| Test data | External file or internal labeled split, depending on settings |
 
 **Example dataset** (illustrative column names, not an included sample file):
 
