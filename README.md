@@ -311,7 +311,7 @@ Classifier = "all"       # Request every registered classifier
 ## 📊 Parameter Compatibility
 
 | If you choose… | Check this first |
-| --- | --- | --- |
+| --- | --- |
 | `scenario = 1` | No selection/extraction methods are needed |
 | `scenario = 2` | Nonempty feature selection setting |
 | `scenario = 3` | Nonempty, attribute extraction setting |
