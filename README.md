@@ -826,24 +826,24 @@ Expected results: Cross-validation metrics and independent external testing metr
 
 ## ❓ Troubleshooting
 
-| Symptom | Likely source / check | Exact cell to inspect |
-| --- | --- | ---: |
-| `Input directory does not exist` | `train_data_address` must be a real input directory |  |
-| No `.xlsx`, `.xls`, or `.csv` found | Add supported files to the input directory |  |
-| `NameError: __file__ is not defined` | Cell 7's subprocess batch dispatcher requires a script path; ordinary Code cells do not provide it |  |
-| Path resembles `E:\...` on Linux/JupyterHub | Replace Windows examples with valid server paths |  |
-| `No numeric feature columns were found` | Make predictor columns numeric and keep ID/outcome in first/last positions |  |
-| Unexpected labels or class-mapping failure | Check `SELECTED_CLASSES` and `CLASS_MAPPING` |  |
-| Semi-supervised mode complains about unlabeled/labeled data | Ensure both labeled and unlabeled training outcomes exist |  |
-| Patient-ID overlap error | Unique IDs within and across train/test sets are required when held-out test exists |  |
-| Cross-validation skipped or fails | Check class sizes, internal split, `N_FOLDS` |  |
-| Feature method fails | Check method input requirements and fit/transform support |  |
-| Extractor rejected for unseen patients | Method is in `UNSUPPORTED_OUT_OF_SAMPLE_METHODS` |  |
-| Autoencoder method raises `NotImplementedError` | Autoencoder training path is not implemented |  |
-| Missing package / module | Install dependencies in the Code's active Python kernel |  |
-| Workbook absent | Look for earlier exceptions in training/report stages |  |
-| SHAP worksheet or final best-AUC step fails | SHAP may be unavailable; final step expects finite CV/external AUC |  |
-| PNG waterfall/heatmap files absent | Corresponding plot functions are **not invoked** in the uploaded Code |  |
+| Symptom | Likely source / check | 
+| --- | --- |
+| `Input directory does not exist` | `train_data_address` must be a real input directory |  
+| No `.xlsx`, `.xls`, or `.csv` found | Add supported files to the input directory |  
+| `NameError: __file__ is not defined` | Cell 7's subprocess batch dispatcher requires a script path; ordinary Code cells do not provide it | 
+| Path resembles `E:\...` on Linux/JupyterHub | Replace Windows examples with valid server paths |  
+| `No numeric feature columns were found` | Make predictor columns numeric and keep ID/outcome in first/last positions |  
+| Unexpected labels or class-mapping failure | Check `SELECTED_CLASSES` and `CLASS_MAPPING` |  
+| Semi-supervised mode complains about unlabeled/labeled data | Ensure both labeled and unlabeled training outcomes exist |  
+| Patient-ID overlap error | Unique IDs within and across train/test sets are required when held-out test exists |  
+| Cross-validation skipped or fails | Check class sizes, internal split, `N_FOLDS` |  
+| Feature method fails | Check method input requirements and fit/transform support | 
+| Extractor rejected for unseen patients | Method is in `UNSUPPORTED_OUT_OF_SAMPLE_METHODS` |  
+| Autoencoder method raises `NotImplementedError` | Autoencoder training path is not implemented |  
+| Missing package / module | Install dependencies in the Code's active Python kernel |  
+| Workbook absent | Look for earlier exceptions in training/report stages |  
+| SHAP worksheet or final best-AUC step fails | SHAP may be unavailable; final step expects finite CV/external AUC |  
+| PNG waterfall/heatmap files absent | Corresponding plot functions are **not invoked** in the uploaded Code |  
 
 ### Get Help
 
