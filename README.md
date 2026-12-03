@@ -363,19 +363,19 @@ Classifier = "all"       # Request every registered classifier
 
 The output is **Excel workbook per processed input/mode run**, conditional on execution reaching the reporting cells. The core workbook is created with **10 worksheets** 
 
-| Excel sheet (exact spelling) | What it contains | Created in cell |
-| --- | --- | ---: |
-| `Confusion matrix` | Per-trajectory/fold confusion counts for validation and external test |  |
-| `Dictionary` | Definitions of the five scenarios |  |
-| `Spliting` | Training/validation/test sample counts by fold; spelling is literal |  |
-| `Feature_Selection` | Selected feature names with method, fold, trajectory and classifier |  |
-| `Attribute_Extraction` | Attribute-extraction method report; the code currently prepares **empty extracted-value arrays**, so do not expect a patient-component matrix here |  |
-| `Classification_Results` | Validation and external-test metrics per trajectory/fold |  |
-| `Patient-wise_CV_Results` | Per-patient CV records and predictions |  |
-| `CV_Test_Results` | Held-out test records and predictions |  |
-| `Average` | Aggregated mean metrics |  |
-| `STD` | Standard deviations across folds |  |
-| `SHAP` | Per-trajectory/per-predicted-label feature contribution percentages where calculable |  |
+| Excel sheet (exact spelling) | What it contains |
+| --- | --- |
+| `Confusion matrix` | Per-trajectory/fold confusion counts for validation and external test |  
+| `Dictionary` | Definitions of the five scenarios |  
+| `Spliting` | Training/validation/test sample counts by fold; spelling is literal |  
+| `Feature_Selection` | Selected feature names with method, fold, trajectory and classifier |  
+| `Attribute_Extraction` | Attribute-extraction method report; the code currently prepares **empty extracted-value arrays**, so do not expect a patient-component matrix here |  
+| `Classification_Results` | Validation and external-test metrics per trajectory/fold |  
+| `Patient-wise_CV_Results` | Per-patient CV records and predictions |  
+| `CV_Test_Results` | Held-out test records and predictions |  
+| `Average` | Aggregated mean metrics |  
+| `STD` | Standard deviations across folds |  
+| `SHAP` | Per-trajectory/per-predicted-label feature contribution percentages where calculable |  
 
 ### Classification performance measures
 
