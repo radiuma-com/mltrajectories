@@ -1,0 +1,18 @@
+# Direct external dependencies imported or checked by MLTrajectories.ipynb.
+# The notebook does not pin versions; these are not tested release constraints.
+numpy
+pandas
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn
+boruta
+shap
+scipy
+skrebate
+statsmodels
+openpyxl
+umap-learn
+matplotlib
+# Legacy .xls files may require a suitable optional pandas Excel engine.
+# xlrd

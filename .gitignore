@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+# Environment/local credentials
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# Research datasets, possible patient data, and generated outputs
+Input/*
+!Input/.gitkeep
+Results/*
+!Results/.gitkeep
+*.sqlite
+*.sqlite3
+# Notebook exports
+*.html
+*.pdf
+# Keep any extra datasets outside this repository; do not commit patient data.
