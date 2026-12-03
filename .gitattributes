@@ -1,9 +1,11 @@
+# File format and line ending configuration
 *.ipynb text eol=lf
 *.md text eol=lf
 *.py text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 *.txt text eol=lf
-# GitHub language statistics
-*.ipynb linguist-detectable=true
-*.py linguist-detectable=false
+
+# GitHub Linguist language statistics
+*.ipynb linguist-language=Jupyter\ Notebook linguist-detectable=true
+*.py linguist-detectable=false linguist-vendored=true
