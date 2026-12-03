@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to MLTrajectories
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Specify notebook cell(s), inputs, outputs, and compatibility considerations.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How would you validate this?

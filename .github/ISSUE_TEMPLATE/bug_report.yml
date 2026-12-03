@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible defect without uploading patient data
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Explain expected and actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: cell
+    attributes:
+      label: Notebook cell / section
+      placeholder: "Cell 22"
+  - type: textarea
+    id: config
+    attributes:
+      label: Non-sensitive configuration and reproduction
+      description: Include analysis mode, scenario, methods, and synthetic example if possible. No patient data.
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Error message (redacted)
+      description: Remove patient identifiers, local secrets and identifying file paths.
+  - type: input
+    id: environment
+    attributes:
+      label: Python, package versions, and OS
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed patient-level or confidential information.
+          required: true
