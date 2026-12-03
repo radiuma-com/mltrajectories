@@ -1,6 +1,6 @@
 # MLTrajectories: Supervised and Semi-Supervised Tabular Machine-Learning Analysis
 
-GitHub: Link
+[GitHub](https://github.com/radiuma-com/MLTrajectories)
 
 **Source Code:** `MLTrajectories.ipynb`  
 **MLTrajectories** is a comprehensive, configurable Python-based machine-learning framework designed for supervised and semi-supervised classification of tabular datasets. It integrates data preprocessing, feature selection, attribute extraction, classifier training, hyperparameter optimization, and model evaluation within a unified analytical workflow. The framework provides **five configurable analysis scenarios**, incorporating **65 feature-selection methods, 32 attribute-extraction methods, and 32 machine-learning classifiers**, enabling researchers to systematically explore and compare different machine-learning approaches. It supports CSV and Excel datasets (`.csv`, `.xlsx`, `.xls`), multiple dataset processing, missing-value imputation, feature scaling, stratified cross-validation, randomized hyperparameter search, and semi-supervised pseudo-labeling of unlabeled training observations.
