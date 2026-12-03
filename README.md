@@ -17,8 +17,6 @@ The code provides three main configuration components:
 
 **Analysis Modes:** `"Supervised"` performs classification using labeled observations, `"Semi-Supervised"` incorporates both labeled and unlabeled training observations through pseudo-labeling, and `"Both"` requests separate supervised and semi-supervised analyses. The five scenarios determine whether classification is performed directly or preceded by feature selection, attribute extraction, or both in different orders.
 
-
-
 ## 🔍 Table of Contents
 
 - [🎥 YouTube Tutorials](#-youtube-tutorials)
@@ -94,7 +92,7 @@ Input tabular dataset
 ### Analysis Modes
 
 | `ANALYSIS_MODE` | Intended behavior | Excel filename |
-|---|---|---|
+| --- | --- | --- |
 | `"Supervised"` | Uses rows with observed outcome labels; removes missing-outcome rows before modeling | `<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
 | `"Semi-Supervised"` | Retains missing-outcome rows for fold-local pseudo-labeling; requires both labeled and unlabeled records | `<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
 | `"Both"` | Starts a separate supervised run and a separate semi-supervised run | `supervised_<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` and `semi-supervised_<dataset>_YYYY-MM-DD_HH-MM-SS.xlsx` |
@@ -102,13 +100,13 @@ Input tabular dataset
 ## 📂 Data Structure Requirements
 
 | Requirement | Actual behavior | Where defined |
-|---|---|---|
-| Supported data files | `.xlsx`, `.xls`, `.csv` 
-| Batch input | `train_data_address` is treated as a **directory**; supported files are enumerated 
-| Patient ID column | **First column** becomes `PatientID` by default | Cell **8**, `standardize_dataset_columns` 
-| Outcome column | **Last column** becomes `Outcome` by default | Cell **8**, `standardize_dataset_columns` 
-| Excel worksheet | `None` reads the first sheet; a named sheet can be configured | Cells **3**, **8** |
-| Test data | External file or internal labeled split, depending on settings 
+| --- | --- | --- |
+| Supported data files | `.xlsx`, `.xls`, `.csv` |  |
+| Batch input | `train_data_address` is treated as a **directory**; supported files are enumerated |  |
+| Patient ID column | **First column** becomes `PatientID` by default | Cell **8**, `standardize_dataset_columns` |
+| Outcome column | **Last column** becomes `Outcome` by default | Cell **8**, `standardize_dataset_columns` |
+| Excel worksheet | `None` reads the first sheet; a named sheet can be configured |  |
+| Test data | External file or internal labeled split, depending on settings |  |
 
 **Example dataset** (illustrative column names, not an included sample file):
 
@@ -136,7 +134,7 @@ The settings below are the **literal values present in the uploaded source**, no
 ### Analysis and data configuration
 
 | Setting | Uploaded value | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `train_data_address` | `r"E:\ML_classification\Input"` | Input directory/path, overridden by an internal environment variable during batch execution |
 | `results_folder_address` | `r"E:\ML_classification\Results"` | Location for generated workbooks |
 | `train_sheet_name` | `None` | Excel training worksheet; `None` selects first sheet |
@@ -153,9 +151,9 @@ The settings below are the **literal values present in the uploaded source**, no
 ### Models, features, and preprocessing
 
 | Setting | Uploaded value | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `Classifier` | `"1,2"` | User can select classifiers here |
-| `FEATURE_SELECTION_METHOD` | `"1,2"` or `None`| User can select feature selection method(s) here |
+| `FEATURE_SELECTION_METHOD` | `"1,2"` or `None` | User can select feature selection method(s) here |
 | `ATTRIBUTE_EXTRACTION_METHOD` | `"1,2"` or `None` | User can select attribute extraction method(s) here |
 | `NOF` | `5` | user can control number of output features/components here |
 | `N_FOLDS` | `5` | user can control Outer cross-validation folds here |
@@ -170,7 +168,7 @@ The settings below are the **literal values present in the uploaded source**, no
 ### Configuration options supported in the source
 
 | Variable | Supported choices documented or implemented |
-|---|---|
+| --- | --- |
 | `ANALYSIS_MODE` | `"Supervised"`, `"Semi-Supervised"`, `"Both"`; explicit lowercase variants are normalized for `supervised` and `semi-supervised` |
 | `scenario` | `1`, `2`, `3`, `4`, `5` |
 | `FEATURE_SELECTION_METHOD` | Method name, numeric ID, comma-separated selections, `"all"`, or `None`/empty |
@@ -185,7 +183,7 @@ The settings below are the **literal values present in the uploaded source**, no
 **Change in Cell 5 → `scenario`; choose method names in Cell 6.**
 
 | Value | Actual order | Required selection in Cell 6 |
-|---:|---|---|
+| ---: | --- | --- |
 | `1` | Input Data → Classification | `Classifier`; feature methods not used |
 | `2` | Feature Selection → Classification | `FEATURE_SELECTION_METHOD` and `Classifier` |
 | `3` | Attribute Extraction → Classification | `ATTRIBUTE_EXTRACTION_METHOD` and `Classifier` |
@@ -195,7 +193,7 @@ The settings below are the **literal values present in the uploaded source**, no
 ### Feature-selection method IDs (65 feaure selection methods)
 
 | ID | Exact method name | ID | Exact method name |
-|---:|---|---:|---|
+| ---: | --- | ---: | --- |
 | 1 | `apply_chi_square` | 2 | `apply_correlation_coefficient` |
 | 3 | `apply_mutual_information` | 4 | `apply_variance_threshold` |
 | 5 | `apply_anova_f_test` | 6 | `apply_information_gain` |
@@ -233,7 +231,7 @@ The settings below are the **literal values present in the uploaded source**, no
 ### Attribute-extraction method IDs (32 attribute extraction methods)
 
 | ID | Exact method name | Status in this pipeline |
-|---:|---|---|
+| ---: | --- | --- |
 | 1 | `apply_pca` | Registered; requires valid fit/transform for the dataset |
 | 2 | `apply_ica` | Registered; requires valid fit/transform for the dataset |
 | 3 | `apply_t_sne` | **Explicitly rejected** by Cell 22 |
@@ -267,8 +265,7 @@ The settings below are the **literal values present in the uploaded source**, no
 | 31 | `apply_principal_component_analysis` | Registered; requires valid fit/transform for the dataset |
 | 32 | `apply_feature_agglomeration` | Registered; requires valid fit/transform for the dataset |
 
-
-**Examples:
+**Examples:**
 
 ```python
 # Scenario 2
@@ -282,9 +279,8 @@ ATTRIBUTE_EXTRACTION_METHOD = "1"  # apply_pca
 
 ### Classifiers (31 classifiers)
 
-
 | ID | Exact classifier name | ID | Exact classifier name |
-|---:|---|---:|---|
+| ---: | --- | ---: | --- |
 | 1 | K-Nearest Neighbors | 2 | ExtraTrees |
 | 3 | GaussianProcess | 4 | Gaussian Naive Bayes |
 | 5 | LASSO Logistic Regression | 6 | Balanced Random Forest |
@@ -315,25 +311,25 @@ Classifier = "all"       # Request every registered classifier
 ## 📊 Parameter Compatibility
 
 | If you choose… | Check this first | Related cells |
-|---|---|---|
-| `scenario = 1` | No selection/extraction methods are needed | **5, 6, 20, 22** |
-| `scenario = 2` | Nonempty feature selection setting | **5, 6, 20** |
-| `scenario = 3` | Nonempty, attribute extraction setting | **5, 6, 20, 22** |
-| `scenario = 4` or `5` | Both feature selection and attribute extraction methods; order depends on scenario | **5, 6, 20** |
-| `ANALYSIS_MODE = "Supervised"` | Labeled outcomes and sufficient class sizes | **6, 16, 17** |
-| `ANALYSIS_MODE = "Semi-Supervised"` | Some labeled and some unlabeled training rows; held-out test labels must be known | **6, 16, 17, 22** |
-| `ANALYSIS_MODE = "Both"` | Script subprocess support (`__file__`) | **6, 7** |
-| `external_dataset_address != "NO"` | External file must exist; feature columns should align with training features; unseen classes are rejected | **3, 8, 17** |
-| `test_portion = 0` | No held-out test; downstream **Cell 27** expects external AUC when choosing a best external model, which may fail | **3, 8, 17, 27** |
-| `N_FOLDS = 5` | Sufficient labeled observations in every class; code may skip CV if invalid | **6, 17, 19, 22** |
-| `NOF = 5` | Compatible with available features/components and each method | **6, 11, 12, 22** |
-| Chi-square selection | Inputs must meet relevant chi-square requirements; some code uses a fallback | **6, 11** |
-| `SCALING_METHOD = None` | No scaling step; make sure models/methods support feature scales | **6, 22** |
+| --- | --- | --- |
+| `scenario = 1` | No selection/extraction methods are needed |  |
+| `scenario = 2` | Nonempty feature selection setting |  |
+| `scenario = 3` | Nonempty, attribute extraction setting |  |
+| `scenario = 4` or `5` | Both feature selection and attribute extraction methods; order depends on scenario |  |
+| `ANALYSIS_MODE = "Supervised"` | Labeled outcomes and sufficient class sizes |  |
+| `ANALYSIS_MODE = "Semi-Supervised"` | Some labeled and some unlabeled training rows; held-out test labels must be known |  |
+| `ANALYSIS_MODE = "Both"` | Script subprocess support (`__file__`) |  |
+| `external_dataset_address != "NO"` | External file must exist; feature columns should align with training features; unseen classes are rejected |  |
+| `test_portion = 0` | No held-out test; downstream **Cell 27** expects external AUC when choosing a best external model, which may fail |  |
+| `N_FOLDS = 5` | Sufficient labeled observations in every class; code may skip CV if invalid |  |
+| `NOF = 5` | Compatible with available features/components and each method |  |
+| Chi-square selection | Inputs must meet relevant chi-square requirements; some code uses a fallback |  |
+| `SCALING_METHOD = None` | No scaling step; make sure models/methods support feature scales |  |
 
 ## 📚 Code and Function Reference
 
 | Section | Purpose | Important implementation |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Google Drive setup | Commented optional Colab mount |
 | 2 | Dataset settings | Input/test paths and sheet choices |
 | 3 | Output configuration | Results folder |
@@ -362,7 +358,6 @@ Classifier = "all"       # Request every registered classifier
 | 27 | SHAP contributions | SHAP calculation and `SHAP` worksheet addition |
 | Final trailing block | Best-AUC helpers | Defines confusion heatmap and waterfall plotting functions; selects best-AUC model keys |
 
-
 ## 📊 Output Structure
 
 **Output destination:** `results_folder_address` 
@@ -370,25 +365,25 @@ Classifier = "all"       # Request every registered classifier
 The output is **Excel workbook per processed input/mode run**, conditional on execution reaching the reporting cells. The core workbook is created with **10 worksheets** 
 
 | Excel sheet (exact spelling) | What it contains | Created in cell |
-|---|---|---:|
-| `Confusion matrix` | Per-trajectory/fold confusion counts for validation and external test 
-| `Dictionary` | Definitions of the five scenarios 
-| `Spliting` | Training/validation/test sample counts by fold; spelling is literal 
-| `Feature_Selection` | Selected feature names with method, fold, trajectory and classifier 
-| `Attribute_Extraction` | Attribute-extraction method report; the code currently prepares **empty extracted-value arrays**, so do not expect a patient-component matrix here
-| `Classification_Results` | Validation and external-test metrics per trajectory/fold
-| `Patient-wise_CV_Results` | Per-patient CV records and predictions
-| `CV_Test_Results` | Held-out test records and predictions
-| `Average` | Aggregated mean metrics
-| `STD` | Standard deviations across folds
-| `SHAP` | Per-trajectory/per-predicted-label feature contribution percentages where calculable
+| --- | --- | ---: |
+| `Confusion matrix` | Per-trajectory/fold confusion counts for validation and external test |  |
+| `Dictionary` | Definitions of the five scenarios |  |
+| `Spliting` | Training/validation/test sample counts by fold; spelling is literal |  |
+| `Feature_Selection` | Selected feature names with method, fold, trajectory and classifier |  |
+| `Attribute_Extraction` | Attribute-extraction method report; the code currently prepares **empty extracted-value arrays**, so do not expect a patient-component matrix here |  |
+| `Classification_Results` | Validation and external-test metrics per trajectory/fold |  |
+| `Patient-wise_CV_Results` | Per-patient CV records and predictions |  |
+| `CV_Test_Results` | Held-out test records and predictions |  |
+| `Average` | Aggregated mean metrics |  |
+| `STD` | Standard deviations across folds |  |
+| `SHAP` | Per-trajectory/per-predicted-label feature contribution percentages where calculable |  |
 
 ### Classification performance measures
 
 MLTrajectories calculates and reports **10 classification performance metrics** to evaluate model performance during cross-validation and external testing. The `Classification_Results` worksheet contains two metric groups: `CV_Results` and `CV_External_Test`.
 
 | Metric | Formula |
-|---|---|
+| --- | --- |
 | **Accuracy** | \(\displaystyle \frac{TP+TN}{TP+TN+FP+FN}\) |
 | **Precision (Positive Predictive Value)** | \(\displaystyle \frac{TP}{TP+FP}\) |
 | **Sensitivity (Recall / True Positive Rate)** | \(\displaystyle \frac{TP}{TP+FN}\) |
@@ -413,7 +408,6 @@ MLTrajectories calculates and reports **10 classification performance metrics** 
 
 Compute SHAP contribution percentages from fold validation observations using fitted models. The`SHAP` worksheet reports model explanations
 
-
 ### Workbook filenames
 
 ```text
@@ -428,16 +422,18 @@ When `ANALYSIS_MODE = "Both"`, the two intended workbook filename prefixes are `
 ## 📁 Supported File Formats
 
 | Input format | Supported by dataset reader | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `.csv` | Yes | Uses `pandas.read_csv` |
 | `.xlsx` | Yes | Uses `pandas.read_excel` and selected/first worksheet |
 | `.xls` | Included in dispatch/loader | May require an additional Excel-reading engine depending on environment |
 
 ## 🎯 Code Examples
 
-Example 1: Supervised Classification Without Feature Selection (Scenario 1)
+**Example 1: Supervised Classification Without Feature Selection (Scenario 1)**
+
 Workflow: Input Data → Classification
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -478,11 +474,15 @@ RANDOM_SEARCH_CV = 3
 RANDOM_SEARCH_SCORING = "accuracy"
 RANDOM_SEARCH_N_JOBS = -1
 RANDOM_SEARCH_VERBOSE = 1
+```
 
 Expected results: Classification metrics, confusion matrices, patient-wise predictions, and available SHAP contributions for K-Nearest Neighbors and ExtraTrees.
 
-Example 2: Supervised Classification With Feature Selection (Scenario 2)
+**Example 2: Supervised Classification With Feature Selection (Scenario 2)**
+
 Workflow: Feature Selection → Classification
+
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -520,12 +520,15 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected results: Classification performance for each selected feature-selection method and classifier combination.
 
-Example 3: Supervised Classification With Attribute Extraction (Scenario 3)
+**Example 3: Supervised Classification With Attribute Extraction (Scenario 3)**
+
 Workflow: Attribute Extraction → Classification
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -562,12 +565,15 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected results: Classification performance using PCA-based dimensionality reduction.
 
-Example 4: Feature Selection Followed by Attribute Extraction (Scenario 4)
+**Example 4: Feature Selection Followed by Attribute Extraction (Scenario 4)**
+
 Workflow: Feature Selection → Attribute Extraction → Classification
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -604,12 +610,15 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected results: Performance comparisons of feature-selection, attribute-extraction, and classification trajectories.
 
-Example 5: Attribute Extraction Followed by Feature Selection (Scenario 5)
+**Example 5: Attribute Extraction Followed by Feature Selection (Scenario 5)**
+
 Workflow: Attribute Extraction → Feature Selection → Classification
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -646,12 +655,15 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected results: Performance comparisons of extraction-first machine-learning trajectories.
 
-Example 6: Semi-Supervised Classification With Feature Selection (Scenario 2)
+**Example 6: Semi-Supervised Classification With Feature Selection (Scenario 2)**
+
 Workflow: Feature Selection → Classification, with semi-supervised pseudo-labeling
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -684,14 +696,17 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Input requirement: The training dataset must contain both labeled and unlabeled observations. Missing outcomes identify unlabeled samples.
 
 Expected results: Classification metrics and predictions generated using the implemented fold-local semi-supervised learning process.
 
-Example 7: Compare Supervised and Semi-Supervised Classification (Scenario 2)
+**Example 7: Compare Supervised and Semi-Supervised Classification (Scenario 2)**
+
 Workflow: Feature Selection → Classification, executed separately for both analysis modes
 
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -724,16 +739,21 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected output files:
+
+```text
 Results/
 ├── supervised_DatasetName_YYYY-MM-DD_HH-MM-SS.xlsx
 └── semi-supervised_DatasetName_YYYY-MM-DD_HH-MM-SS.xlsx
+```
 
-Example 8: Supervised Classification With Independent External Testing (Scenario 2)
+**Example 8: Supervised Classification With Independent External Testing (Scenario 2)**
+
 Workflow: Feature Selection → Classification → External Test Evaluation
 
-
+```python
 # CELL 3: 
 
 train_data_address = r"/path/to/Input"
@@ -770,6 +790,7 @@ RANDOM_SEED = 42
 
 SCALING_METHOD = "StandardScaler"
 IMPUTATION_STRATEGY = "mean"
+```
 
 Expected results: Cross-validation metrics and independent external testing metrics recorded in the generated Excel workbook.
 
@@ -808,23 +829,23 @@ Expected results: Cross-validation metrics and independent external testing metr
 ## ❓ Troubleshooting
 
 | Symptom | Likely source / check | Exact cell to inspect |
-|---|---|---:|
-| `Input directory does not exist` | `train_data_address` must be a real input directory 
-| No `.xlsx`, `.xls`, or `.csv` found | Add supported files to the input directory
-| `NameError: __file__ is not defined` | Cell 7's subprocess batch dispatcher requires a script path; ordinary Code cells do not provide it
-| Path resembles `E:\...` on Linux/JupyterHub | Replace Windows examples with valid server paths
-| `No numeric feature columns were found` | Make predictor columns numeric and keep ID/outcome in first/last positions
-| Unexpected labels or class-mapping failure | Check `SELECTED_CLASSES` and `CLASS_MAPPING` 
-| Semi-supervised mode complains about unlabeled/labeled data | Ensure both labeled and unlabeled training outcomes exist
-| Patient-ID overlap error | Unique IDs within and across train/test sets are required when held-out test exists 
-| Cross-validation skipped or fails | Check class sizes, internal split, `N_FOLDS` 
-| Feature method fails | Check method input requirements and fit/transform support 
-| Extractor rejected for unseen patients | Method is in `UNSUPPORTED_OUT_OF_SAMPLE_METHODS`
-| Autoencoder method raises `NotImplementedError` | Autoencoder training path is not implemented
-| Missing package / module | Install dependencies in the Code's active Python kernel 
-| Workbook absent | Look for earlier exceptions in training/report stages 
-| SHAP worksheet or final best-AUC step fails | SHAP may be unavailable; final step expects finite CV/external AUC 
-| PNG waterfall/heatmap files absent | Corresponding plot functions are **not invoked** in the uploaded Code
+| --- | --- | ---: |
+| `Input directory does not exist` | `train_data_address` must be a real input directory |  |
+| No `.xlsx`, `.xls`, or `.csv` found | Add supported files to the input directory |  |
+| `NameError: __file__ is not defined` | Cell 7's subprocess batch dispatcher requires a script path; ordinary Code cells do not provide it |  |
+| Path resembles `E:\...` on Linux/JupyterHub | Replace Windows examples with valid server paths |  |
+| `No numeric feature columns were found` | Make predictor columns numeric and keep ID/outcome in first/last positions |  |
+| Unexpected labels or class-mapping failure | Check `SELECTED_CLASSES` and `CLASS_MAPPING` |  |
+| Semi-supervised mode complains about unlabeled/labeled data | Ensure both labeled and unlabeled training outcomes exist |  |
+| Patient-ID overlap error | Unique IDs within and across train/test sets are required when held-out test exists |  |
+| Cross-validation skipped or fails | Check class sizes, internal split, `N_FOLDS` |  |
+| Feature method fails | Check method input requirements and fit/transform support |  |
+| Extractor rejected for unseen patients | Method is in `UNSUPPORTED_OUT_OF_SAMPLE_METHODS` |  |
+| Autoencoder method raises `NotImplementedError` | Autoencoder training path is not implemented |  |
+| Missing package / module | Install dependencies in the Code's active Python kernel |  |
+| Workbook absent | Look for earlier exceptions in training/report stages |  |
+| SHAP worksheet or final best-AUC step fails | SHAP may be unavailable; final step expects finite CV/external AUC |  |
+| PNG waterfall/heatmap files absent | Corresponding plot functions are **not invoked** in the uploaded Code |  |
 
 ### Get Help
 
@@ -834,10 +855,10 @@ Expected results: Cross-validation metrics and independent external testing metr
 - **Issues and Bug Reports:** [GitHub Issues](https://github.com/radiuma-com/mltrajectories/issues).
 - **Technical Support:** Contact the development team using the details in the **Contact** or **Maintenance** section. 
 
-
 ## 🕒 Version History
 
 v0.0.0
+
 - Supervised and semi-supervised machine-learning classification
 - Five configurable analysis scenarios
 - 65 feature-selection methods
@@ -856,6 +877,7 @@ For access, questions, or feedback:
 📧[msalman@bccrc.ca](mailto:msalman@bccrc.ca) | [m.salmanpoor66@gmail.com](mailto:m.salmanpoor66@gmail.com), [m.salmanpour@ubc.ca](mailto:m.salmanpour@ubc.ca)
 
 ---
+
 ## 🛠️ Maintenance
 
 For technical support and maintenance inquiries, please contact:
@@ -868,25 +890,22 @@ For technical support and maintenance inquiries, please contact:
 
 ## 👥 Authors
 
-
 - **Dr. Mohammad R. Salmanpour (Team Lead, Fund Provider, Evaluator, Backend Development, Code Refactoring, Debugging, Code Managemen)** – [msalman@bccrc.ca](mailto:msalman@bccrc.ca), [m.salmanpoor66@gmail.com](mailto:m.salmanpoor66@gmail.com), [m.salmanpour@ubc.ca](mailto:m.salmanpour@ubc.ca)
 - **Ramin Afrah (Development, Code Refactoring, Debugging, and Code Management)** - [afrah.ramin@gmail.com](mailto:afrah.ramin@gmail.com)
 - **Dr. Mehrdad Oveisi (Evaluator and Software Engineer)** 
 - **Dr. Arman Rahmim (Fund Provider, Evaluator, and Advisor)** 
 
-
 ## 📚 Citation
 
 Coming soon
-
 
 ## 📜 License
 
 This open-source software is released under the MIT License, which grants permission to use, modify, and distribute it for any purpose, including research or commercial use, without requiring modified versions to be shared as open source. See the LICENSE file for details.
 
 ---
-## Support
 
+## Support
 
 - **Issues**: [GitHub Issues](https://github.com/radiuma-com/mltrajectories/issues)
 - **Documentation**: This README and the included guides
