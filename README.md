@@ -356,7 +356,6 @@ Classifier = "all"       # Request every registered classifier
 | 25 | Final Excel output | Creates core report worksheets |
 | 26 | Completion checks | Confirms workbook sheets and prints status |
 | 27 | SHAP contributions | SHAP calculation and `SHAP` worksheet addition |
-| Final trailing block | Best-AUC helpers | Defines confusion heatmap and waterfall plotting functions; selects best-AUC model keys |
 
 ## 📊 Output Structure
 
