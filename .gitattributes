@@ -6,6 +6,12 @@
 *.yaml text eol=lf
 *.txt text eol=lf
 
-# GitHub Linguist language statistics
-*.ipynb linguist-detectable=true
-*.py linguist-detectable=false linguist-vendored=true
+# Include Jupyter notebooks
+*.ipynb linguist-detectable
+
+# Exclude Python files from language statistics
+*.py -linguist-detectable
+
+# Explicitly exclude validation and testing scripts
+scripts/validate_notebook.py -linguist-detectable
+tests/test_repository.py -linguist-detectable
