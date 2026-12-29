@@ -2,7 +2,7 @@
 
 [GitHub](https://github.com/radiuma-com/MLTrajectories)
 
-**Source Code:** `MLTrajectories_3.ipynb`  
+**Source Code:** `MLTrajectories.ipynb`  
 **MLTrajectories** is a comprehensive, configurable Python-based machine-learning framework designed for supervised and semi-supervised classification of tabular datasets. It integrates data preprocessing, feature selection, attribute extraction, classifier training, hyperparameter optimization, and model evaluation within a unified analytical workflow. The framework provides **five configurable analysis scenarios**, incorporating **65 feature-selection methods, 32 attribute-extraction methods, and 32 machine-learning classifiers**, enabling researchers to systematically explore and compare different machine-learning approaches. It supports CSV and Excel datasets (`.csv`, `.xlsx`, `.xls`), multiple dataset processing, missing-value imputation, feature scaling, stratified cross-validation, randomized hyperparameter search, and semi-supervised pseudo-labeling of unlabeled training observations.
 
 **MLTrajectories** supports internal and independent external testing and evaluates classification performance using **Accuracy, Precision, Sensitivity, Specificity, F1-Score, AUC, NPV, FPR, FNR, and FDR**. It generates comprehensive Excel reports containing up to **11 worksheets**, including confusion matrices, selected features, attribute-extraction information, patient-wise predictions, cross-validation results, performance summaries, and SHAP-based feature-contribution analysis. By combining multiple analytical strategies with structured evaluation and reporting, MLTrajectories facilitates reproducible configuration, systematic comparison, and interpretation of machine-learning classification experiments. However, the compatibility of individual methods and their combinations depends on the selected analysis scenario, dataset characteristics, and implementation restrictions.
@@ -114,7 +114,7 @@ Internet access and permission to install packages are required if dependencies 
 ### Script Execution
 
 - **Jupyter:** Open the notebook, configure Cells 3–6, and run all code cells in order. For a single dataset, `train_data_address` can be a supported file path. For batch processing, provide a directory containing supported input files.
-- **Batch and Both mode in Jupyter:** Set `notebook_path` to the saved notebook file (for this attached revision, `r"MLTrajectories_3.ipynb"`, or its actual absolute path). Save configuration changes before execution because the subprocess reads code from the saved notebook, not unsaved cell edits. `"Both"` launches supervised and semi-supervised runs sequentially. The dispatcher ends the parent run after the subprocess runs complete.
+- **Batch and Both mode in Jupyter:** Set `notebook_path` to the saved notebook file (for this attached revision, `r"MLTrajectories.ipynb"`, or its actual absolute path). Save configuration changes before execution because the subprocess reads code from the saved notebook, not unsaved cell edits. `"Both"` launches supervised and semi-supervised runs sequentially. The dispatcher ends the parent run after the subprocess runs complete.
 - **Standalone script:** Export the configured notebook to a Python script using Jupyter and run the exported file from the appropriate Python environment (for example, `python MLTrajectories_3.py` if exported with that name). In script mode, Cell 7 uses `__file__` to launch worker processes.
 - **Results:** Successful input/mode runs generate timestamped Excel workbooks in `results_folder_address`. See Output Structure for worksheet details and Troubleshooting for known limitations.
 
@@ -157,7 +157,7 @@ The settings below are the **literal values present in the uploaded source**, no
 | Setting | Uploaded value | Purpose |
 | --- | --- | --- |
 | `train_data_address` | `r"Input_Directoey"` | Input directory/path, overridden by an internal environment variable during batch execution |
-| `notebook_path` | `r"MLTrajectories_modified.ipynb"` | Saved notebook path for Jupyter subprocess execution; set it to the actual notebook filename, such as `r"MLTrajectories_3.ipynb"` for this revision |
+| `notebook_path` | `r"MLTrajectories_modified.ipynb"` | Saved notebook path for Jupyter subprocess execution; set it to the actual notebook filename, such as `r"MLTrajectories.ipynb"` for this revision |
 | `results_folder_address` | `r"Output_Directory"` | Location for generated workbooks |
 | `train_sheet_name` | `None` | Excel training worksheet; `None` selects first sheet |
 | `external_dataset_address` | `"NO"` | No independent external test input configured |
