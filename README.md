@@ -5,7 +5,6 @@
 </p>
 
 # MLTrajectories: A Comprehensive Framework for Supervised and Semi-Supervised Machine Learning, Feature Engineering, and Classification
-# MLTrajectories: A Comprehensive Framework for Supervised and Semi-Supervised Machine Learning, Feature Engineering, and Classification
 
 [GitHub](https://github.com/radiuma-com/MLTrajectories)
 
