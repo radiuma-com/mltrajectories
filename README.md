@@ -1,3 +1,10 @@
+<p align="center">
+  <a href="https://github.com/radiuma-com/mltrajectories/blob/main/docs/MLTrajectories_high_resolution.jpg">
+    <img src="docs/logo.png"
+         alt="MLTrajectories Logo"
+         width="250">
+  </a>
+</p>
 # MLTrajectories: A Comprehensive Framework for Supervised and Semi-Supervised Machine Learning, Feature Engineering, and Classification
 
 [GitHub](https://github.com/radiuma-com/MLTrajectories)
